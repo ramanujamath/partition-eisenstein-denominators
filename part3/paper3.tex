@@ -1,0 +1,477 @@
+\documentclass[11pt]{amsart}
+\input{preamble}
+
+\title[Eisenstein factors in Hecke images of brackets]{Eisenstein factors in Hecke images of Rankin--Cohen brackets modulo prime powers}
+\author{}
+\subjclass[2020]{Primary 11F33; Secondary 11F25, 11F11}
+\keywords{Hasse invariant, Eisenstein series modulo prime powers, Hecke operators, Rankin--Cohen brackets, filtration}
+\date{Revised version, November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\ell$ be prime and $E=E_{\ell-1}$, whose reduction is the Hasse invariant. For the level-one modular forms
+$F_r=\frac{24^r}{C_r}[\eta^{-1},\eta]_r$ of weight $2r$ and their Hecke images $\Fr_r=F_r|T_\ell$, we ask how many factors of $E$
+can be split off modulo $\ell^a$, that is, for which $e$ one has $\Fr_r\equiv E^eG\pmod{\ell^a}$ with $G$ holomorphic of weight
+$2r-e(\ell-1)$. For $r=u\ell$ with $2\le u\le(\ell-1)/2$ we prove that exactly $u$ factors can be removed modulo $\ell^u$ and
+modulo $\ell^{u+1}$, with an explicit nonzero remainder $(2u-1)!!\,\ell^{u-1}R^u$. At precision $\ell^{2u}$ we compute the remainder
+after removing one factor: it is $\ell^{2u-1}J_u^{\,\ell}$, where $J_u$ is the part of the $u$-th theta moment free of $E_2$. So a factor
+can be removed modulo $\ell^{2u}$ exactly when $\ell$ divides $J_u$, which does happen (for example $\ell=11$, $u=4$). We also give the
+prime-square factorizations for fourteen eta-quotients and tabulate the full factor-count profile for $\ell\le13$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+For a prime $\ell\ge5$, $E=E_{\ell-1}$ has constant term $1$ and $E\equiv1\pmod\ell$. As a power series it is a unit, so ``divisibility
+by $E$'' is only meaningful if we insist that the quotient be a \emph{holomorphic modular form} of the right weight. Modulo $\ell$, $E$ is
+the Hasse invariant and the question is geometric: does the form vanish at the supersingular points? Modulo $\ell^a$ it becomes a
+question about lifting such vanishing.
+
+\begin{definition}
+Let $F$ be an integral form of weight $v$ on $\Gamma_0(N)$, $\ell\nmid N$. We say that \emph{$e$ factors of $E$ can be extracted
+from $F$ modulo $\ell^a$} if $F\equiv E^eG\pmod{\ell^a}$ for an integral $G\in M_{v-e(\ell-1)}(\Gamma_0(N))$. Write $e_a(F)$ for the
+largest such $e$.
+\end{definition}
+
+Ahlgren--Castillo--Williams \cite{ACW} interpolate Eisenstein series modulo prime powers and split off explicit powers of $E_{\ell-1}$, under a
+hypothesis $k^\ast>m$ on the starting weight at precision $\ell^m$ (at weight $2u\ell$ the choice $k^\ast=2u$ reaches the excluded case $m=2u$); Ahlgren--Raum--Richter \cite{ARR} develop the related theory of theta cycles modulo $\ell^2$.
+We study a family that occurs naturally in the analysis of partition congruences \cite{PartI}: the Hecke images
+\[
+\Fr_r=F_r|T_\ell,\qquad F_r=\frac{24^r}{C_r}[\eta^{-1},\eta]_r\in M_{2r}(\SL),\qquad C_r=\binom{2r-2}{r-2}.
+\]
+These are explicit and may have cusp components, so the earlier results do not determine $e_a(\Fr_r)$.
+
+\subsection{Results}
+Throughout $k=(\ell-1)/2$ and $R=EE_2-\frac{12DE}{\ell-1}\in M_{\ell+1}$, which is $\equiv E_2\pmod\ell$ and, by the simplicity of
+supersingular zeros, is nonzero at every zero of the Hasse invariant.
+
+\begin{maintheorem}[Exact count at two precisions]\label{thmA}
+Let $2\le u\le(\ell-1)/2$. Then $e_u(\Fr_{u\ell})=e_{u+1}(\Fr_{u\ell})=u$. The quotient $Q^+_u\in M_{u(\ell+1)}$ constructed in
+Section~\ref{sec:count} satisfies
+\[
+\Fr_{u\ell}\equiv E^uQ^+_u\pmod{\ell^{u+1}},\qquad Q^+_u\equiv(2u-1)!!\,\ell^{u-1}R^u\pmod{(\ell^u,E)}.
+\]
+Moreover $e_b(\Fr_{u\ell})\ge2u-b+1$ for $1\le b\le u-1$.
+\end{maintheorem}
+
+\begin{maintheorem}[The residue at precision $\ell^{2u}$]\label{thmB}
+Let $u\ge2$ and $\ell>2u+1$. Let $J_u$ be the part of $H_u=\eta^{-1}(24D)^u\eta$ independent of $E_2$, a level-one form of weight $2u$ given by
+$J_0=1$, $J_1=0$, $J_{u+1}=24\partial_{2u}J_u-2u(2u-1)E_4J_{u-1}$. Then
+\[
+\Fr_{u\ell}\equiv\ell^{2u-1}J_u^{\,\ell}\pmod{(\ell^{2u},E)} .
+\]
+Hence $e_{2u-1}(\Fr_{u\ell})\ge1$, and $e_{2u}(\Fr_{u\ell})\ge1$ if and only if $J_u\equiv0\pmod\ell$.
+\end{maintheorem}
+
+Here $F\equiv Q\pmod{(\ell^a,E)}$ means $F-Q=\ell^aH+EG$ with $H,G$ holomorphic of the appropriate weights; see Section~\ref{sec:prelim}.
+Since $J_2=-2E_4$, $J_3=16E_6$, $J_4=-132E_4^2$ and $J_5=1216E_4E_6$:
+
+\begin{corollary}\label{cor:small}
+\textup{(a)} For $\ell\ge7$, $\Fr_{2\ell}\equiv-2\ell^3E_4^\ell\pmod{(\ell^4,E)}$, so $e_3(\Fr_{2\ell})\ge1$ and $e_4(\Fr_{2\ell})=0$.
+\textup{(b)} For $\ell\ge11$, $\Fr_{3\ell}\equiv16\ell^5E_6^\ell\pmod{(\ell^6,E)}$, so $e_6(\Fr_{3\ell})=0$.
+\textup{(c)} For $\ell\ge13$, $e_8(\Fr_{4\ell})=0$; but for $\ell=11$ one has $11\mid132$, so $e_8(\Fr_{44})\ge1$.
+\end{corollary}
+
+Part (a) is the input that determines the second jump in the partition denominator in \cite[Thm.~9.6]{PartI}.
+
+\begin{maintheorem}[Prime-square factorizations for reciprocal theta pairs]\label{thmC}
+For each of the fourteen reciprocal theta eta-quotients $g$ of \cite{Wang,PartII}, with Hecke images $\Fr^{(g)}_r$ of the corresponding brackets:
+exactly two factors of $E$ can be extracted from $\Fr^{(g)}_{2\ell}$ modulo $\ell^2$; one factor can be extracted from $\Fr^{(g)}_\ell$ modulo
+$\ell^2$ if and only if $g=\eta$, and then exactly one. For $u\ge3$ with $\ell\nmid(u-1)(u-2)(2u-3)$, $\Fr^{(g)}_{u\ell}$ has $2u-1$ explicit factors modulo $\ell^2$, with an explicit criterion for the $2u$-th.
+\end{maintheorem}
+
+\subsection{Data}
+Table~\ref{tab:data} lists $e_a(\Fr_{u\ell})$ for the ordinary brackets, computed by linear algebra over $\Z/\ell^a$ in level-one spaces.
+
+\begin{table}[ht]
+\caption{$e_a(\Fr_{u\ell})$ for $a=1,\dots,2u$. Bold entries are determined exactly by Theorem~\ref{thmA} (the plateau) or Theorem~\ref{thmB} (the final zero).}\label{tab:data}
+\begin{tabular}{@{}cc l@{}}
+\toprule
+$\ell$ & $u$ & $e_1,e_2,\dots,e_{2u}$\\
+\midrule
+$7$ & $2$ & $4,\ \mathbf2,\ \mathbf2,\ \mathbf0$\\
+$7$ & $3$ & $7,\ 5,\ \mathbf3,\ \mathbf3,\ 1,\ 1$\\
+$11$ & $2$ & $4,\ \mathbf2,\ \mathbf2,\ \mathbf0$\\
+$11$ & $3$ & $6,\ 5,\ \mathbf3,\ \mathbf3,\ 1,\ \mathbf0$\\
+$11$ & $4$ & $8,\ 7,\ 6,\ \mathbf4,\ \mathbf4,\ 2,\ 1,\ 1$\\
+$11$ & $5$ & $11,\ 9,\ 8,\ 7,\ \mathbf5,\ \mathbf5,\ 3,\ 2,\ 2,\ 2$\\
+$13$ & $4$ & $8,\ 7,\ 6,\ \mathbf4,\ \mathbf4,\ 2,\ 1,\ \mathbf0$\\
+$13$ & $5$ & $10,\ 9,\ 8,\ 7,\ \mathbf5,\ \mathbf5,\ 3,\ 2,\ 1,\ \mathbf0$\\
+$13$ & $6$ & $12,\ 11,\ 10,\ 9,\ 8,\ \mathbf6,\ \mathbf6,\ 4,\ 3,\ 2,\ 1,\ 0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table also confirms Corollary~\ref{cor:small}(c): for $\ell=11$, $u=4$ a factor survives at $11^8$. When $\ell>2u+1$ the
+profile has a striking shape, mirroring the partition denominators of \cite{PartI}.
+
+\begin{conjecture}\label{conj}
+Let $2\le u<(\ell-1)/2$ and $J_u\not\equiv0\pmod\ell$. Then
+\[
+e_a(\Fr_{u\ell})=\begin{cases}2u-a+1,&2\le a\le u-1,\\ u,&a=u,\,u+1,\\ 2u-a,&u+2\le a\le2u.\end{cases}
+\]
+\end{conjecture}
+
+That is, the count decreases by one per precision, drops by two, stays flat for one step, drops by two, and then decreases by one per
+precision again. Theorems~\ref{thmA} and \ref{thmB} prove the plateau and the last two values; Theorem~\ref{thmA} proves the lower bound
+in the first range. The boundary case $\ell=2u+1$ behaves differently (Table~\ref{tab:data}, $\ell=7,u=3$ and $\ell=11,u=5$).
+
+\subsection{Method}
+All three theorems rest on the same three ingredients from \cite{PartI}: the bracket identity, which writes $F_r$ as the theta moment
+$H_r$ plus derivatives of lower moments; interpolation in the moment index $r\mapsto r+k$, which gains a power of $\ell$ per step; and the
+substitution $E_2\mapsto R/E$, which makes derivatives modular at the cost of one power of $E$ each. To compute a remainder modulo $E$ we
+run the construction and track which terms are \emph{not} multiples of $E$. In Theorem~\ref{thmA} the only survivor comes from the first moment
+$H_1=E_2$, whose bracket vanishes; it contributes a multiple of $R^u$. In Theorem~\ref{thmB} the survivors at positive interpolation nodes
+cancel by an exact inverse of the bracket identity (Lemma~\ref{lem:inv-star}), and the only survivor is the $V_\ell$-part of the Hecke
+operator at the zero node. Its contribution is $H_u(\ell z)$, and Frobenius turns its $E_2$-free part into $J_u^\ell$.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects tools. Section~\ref{sec:ps} proves Theorem~\ref{thmC}. Section~\ref{sec:quot} constructs quotients at shifted
+indices, Section~\ref{sec:residue} proves Theorem~\ref{thmB}, Section~\ref{sec:count} proves Theorem~\ref{thmA}, and Section~\ref{sec:comp} describes the computations.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We use the notation and results of \cite[\S\S2--3, 5]{PartI}, which we summarize.
+
+\emph{Graded ring.} $\mathcal M=\Zl[E_4,E_6]$. Congruence modulo $(\ell^a,E)$ is defined at a fixed weight as above. At each weight,
+coefficientwise divisibility by $\ell^n$ is divisibility in $\mathcal M$, and $\mathcal M/(E)$ has no $\ell$-torsion \cite[Lemma~2.1]{PartI}.
+
+\emph{Hasse invariant.} Modulo $\ell$, $E$ has simple zeros at the supersingular points, none at cusps \cite[Thm.~12.4.3]{KM}. Hence
+(H1) a nonzero form modulo $\ell$ of weight $<\ell-1$ is not divisible by $E$; (H2) $E\nmid R^n$; and (H3) if $E$ divides $F$ modulo $\ell$, then
+$F$ vanishes at every zero of $E$. These hold at level $N$ prime to $\ell$ by pulling back along a finite surjective map, after adding auxiliary
+full level $3$.
+
+\emph{Filtration.} $\omega_\ell(E_2)=\ell+1$ and $\omega_\ell(DG)=\omega_\ell(G)+\ell+1$ when $\ell\nmid\omega_\ell(G)$ \cite[\S1.1]{ARR}. The operator
+$\vartheta_vF=E\partial_vF+\frac v{12}E_{\ell+1}F\in M_{v+\ell+1}$ satisfies $\vartheta_vF\equiv DF\pmod\ell$.
+
+\emph{Moments and brackets.} $H_r=\eta^{-1}(24D)^r\eta$, with $H_0=1$, $H_1=E_2$, $H_{r+1}=E_2H_r+24DH_r$. The bracket identity is
+$F_r=\sum_t\alpha_{r,t}D^tH_{r-t}$ with $\alpha_{r,1}=-\frac{6r(2r-1)}{r-1}$, all $\alpha_{r,t}$ integral when $\ell\nmid r-1$ \cite[Lemma~3.1]{PartI}.
+As rational functions of $x$, after cancellation,
+\[
+\alpha_{x,0}=1,\quad \alpha_{x,1}=-\frac{6x(2x-1)}{x-1},\quad \alpha_{x,t}=\frac{(-6)^t(2x)(2x-1)}{t!}(2x-t-2)^{\underline{t-2}}\ (t\ge2).
+\]
+The inverse matrix is
+\begin{equation}\label{eq:gamma-def}\gamma_{x,t}=6^t\frac x{x-t}\binom{2x-1}t,\end{equation} and $H_r=\sum_{t\le r-2}\gamma_{r,t}D^tF_{r-t}+b_rD^{r-1}E_2$ with
+$b_n=24^{n-1}\frac{(3/2)_{n-1}}{(n-1)!}$ \cite[Lemma~3.2]{PartI}. Moreover \cite[Lemma~7.2]{PartI}:
+\begin{equation}\label{eq:hyper}
+\sum_{t=0}^{n-1}\alpha_{r,t}b_{n-t}=0\qquad\text{for }n\ge2,\ r=n-\tfrac{s-1}2,\ 1\le s\le n.
+\end{equation}
+
+\emph{Substitution.} $\delta=R/E-E_2\in\ell\Zl[[q]]$; $S$ replaces $E_2$ by $R/E$; $B_{v,h}(F)=E^hS(D^hF)\in M_{v+h(\ell+1)}$ is integral
+\cite[(5.1)]{PartI}; and $S(D^b(H_s|U_\ell))$ is integral, with its degree-$d$ completion terms divisible by $\ell^{2d}$ \cite[\S5.2]{PartI}.
+We write $L_{n,s}$ for the Lagrange polynomials on nodes $1,\dots,n$ and $L^0_{n,s}(X)=L_{n,s+1}(X+1)$ for those on nodes $0,\dots,n-1$.
+
+\section{Prime-square factorizations}\label{sec:ps}
+
+Here $g$ is any reciprocal theta pair as in \cite{PartII}, of level $N$ and with parameter $w$; write $H_r=f(wD)^rg$, $\Fr_r=F^{(g)}_r|T_\ell$ and $c=w/24$.
+Let $J=H_1-cE_2\in M_2(\Gamma_0(N))$ and $\mathcal J=J|T_\ell=J|U_\ell+\ell J(\ell z)$.
+
+\begin{lemma}\label{lem:shift}
+For $r\ge1$ and $X_j=H_{r+jk}|U_\ell$,
+\[
+X_j\equiv jE^{j-1}X_1-(j-1)E^jX_0\pmod{\ell^2}\qquad(j\ge1).
+\]
+If $r\ge2$ and $\ell\nmid r-1$, then $H_r|U_\ell\equiv\Fr_r-\ell\alpha_rD(H_{r-1}|U_\ell)\pmod{\ell^2}$, where $\alpha_r=-\frac{wr(2r-1)}{4(r-1)}$.
+\end{lemma}
+
+\begin{proof}
+For a theta index $m$ prime to $\ell$, $(m^{\ell-1})^j\equiv1+j(m^{\ell-1}-1)\pmod{\ell^2}$; for $\ell\mid m$ the factor $m^{2r}$ kills everything
+modulo $\ell^2$. This gives $X_j\equiv X_0+j(X_1-X_0)$ and $X_1\equiv X_0\pmod\ell$, hence the first claim since $E\equiv1$. The second is
+the bracket identity: higher derivatives carry $\ell^2$, and $T_\ell-U_\ell$ carries $\ell^{2r-1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:ps-general}
+Let $u\ge3$ with $\ell\nmid(u-1)(u-2)(2u-3)$ and put $\lambda_{u,w}=\frac{wu(2u-1)}{4(u-1)(2u-3)}$. Then
+\[
+\Fr_{u\ell}\equiv E^{2u-1}\big(2u\Fr_{u+k}-(2u-1)E\Fr_u+\ell\lambda_{u,w}\vartheta_{2u-2}\Fr_{u-1}\big)\pmod{\ell^2},
+\]
+and the bracket is integral and holomorphic of weight $\ell+2u-1$. Writing $L_u=(\Fr_{u+k}-E\Fr_u)/\ell$ \textup{(}integral\textup{)} and
+$Q_u=2uL_u+\lambda_{u,w}\vartheta_{2u-2}\Fr_{u-1}$, one has $\Fr_{u\ell}\equiv E^{2u}\Fr_u+\ell E^{2u-1}Q_u$, so $2u$ factors can be extracted
+modulo $\ell^2$ if and only if $Q_u\equiv EB\pmod\ell$ for some integral $B\in M_{2u}(\Gamma_0(N))$.
+\end{theorem}
+
+\begin{proof}
+Take $j=2u$ and $r=u$ in Lemma~\ref{lem:shift}; since $u+2uk=u\ell$,
+$H_{u\ell}|U_\ell\equiv2uE^{2u-1}(H_{u+k}|U_\ell)-(2u-1)E^{2u}(H_u|U_\ell)$. The hypotheses make all bracket indices integral, and
+$\alpha_{u\ell}\in\ell\Zl$, so the left side is $\Fr_{u\ell}$. Substitute the second part of Lemma~\ref{lem:shift} on the right; modulo $\ell$,
+$H_{u+k-1}|U_\ell\equiv H_{u-1}|U_\ell\equiv\Fr_{u-1}$. A direct computation gives $(2u-1)\alpha_u-2u\alpha_{u+k}\equiv\lambda_{u,w}\pmod\ell$. Replace
+$D$ by $\vartheta$ and insert $E^{2u-1}$ in the $\ell$-term. For the criterion: sufficiency uses the quotient $\Fr_u+\ell B$; for necessity, divide by
+the unit $E^{2u-1}$, compare with $\Fr_u$, and divide the same-weight difference by $\ell$ (Lemma~2.1 of \cite{PartI}).
+\end{proof}
+
+\begin{theorem}\label{thm:ps12}
+Define
+\[
+G_1=2\Fr_{k+1}-cR-E\mathcal J\in M_{\ell+1},\qquad
+G_2=4E\Fr_{k+2}-3E^2\Fr_2+\frac{3\ell w}2\big(c\,\vartheta_{\ell+1}E_{\ell+1}+E\vartheta_2\mathcal J\big)\in M_{2\ell+2}.
+\]
+Then $\Fr_\ell\equiv EG_1+\ell J^\ell\pmod{\ell^2}$ and $\Fr_{2\ell}\equiv E^2G_2\pmod{\ell^2}$. One factor can be extracted from $\Fr_\ell$
+modulo $\ell^2$ if and only if $J\equiv0\pmod\ell$. Exactly two factors can be extracted from $\Fr_{2\ell}$ modulo $\ell^2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Congruences.} For $r=1$, $j=2$, Lemma~\ref{lem:shift} with $\alpha_\ell,\alpha_{k+1}\in\ell\Zl$ gives $\Fr_\ell\equiv2E\Fr_{k+1}-E^2(H_1|U_\ell)$.
+The divisor-sum identity $E(E_2|U_\ell)\equiv R\pmod{\ell^2}$ \cite[Lemma~8.2]{PartI} holds independently of $g$, and
+$H_1|U_\ell=c(E_2|U_\ell)+\mathcal J-\ell J(\ell z)$ with $J(\ell z)\equiv J^\ell\pmod\ell$. This gives the first congruence. For $r=2$, $j=4$,
+$\Fr_{2\ell}\equiv4E^3\Fr_{k+2}-3E^4\Fr_2+\frac{3\ell w}2D(H_1|U_\ell)$, since $3\alpha_2-4\alpha_{k+2}\equiv\frac{3w}2$; and
+$D(H_1|U_\ell)\equiv cDE_2+D\mathcal J\equiv c\vartheta_{\ell+1}E_{\ell+1}+\vartheta_2\mathcal J\pmod\ell$.
+
+\emph{Sharpness for $\Fr_\ell$.} If $\Fr_\ell\equiv EG\pmod{\ell^2}$, then $K=(G-G_1)/\ell$ is integral and $EK\equiv J^\ell\pmod\ell$ at weight $2\ell$.
+By (H3) $J$ vanishes at every zero of $E$, so $E\mid J$ by simplicity, impossible at weight $2<\ell-1$ unless $J\equiv0$ (H1). Conversely
+$J\equiv0$ removes the correction.
+
+\emph{Sharpness for $\Fr_{2\ell}$.} Put $K_2=4\Fr_{k+2}-3E\Fr_2+\frac{3\ell w}2\vartheta_2\mathcal J$, $V=\vartheta_{\ell+1}E_{\ell+1}$, $\mu=w^2/16$. Then
+$G_2=EK_2+\ell\mu V$. A third factor would give an integral $K$ of weight $\ell+3$ with $E(K-K_2)/\ell\equiv\mu V\pmod\ell$. But $V\equiv DE_2$ has
+level-one filtration $2\ell+2$, so it is not $E$ times a form of weight $\ell+3$; pullback to level $N$ cannot remove the pole of $V/E$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmC}]
+For an eta-quotient $g=\prod\eta(dz)^{r_d}$, $J=\frac w{24}\big(\sum_ddr_dE_2(dz)-E_2(z)\big)$. For $g=\eta$, $J=0$. For the other rows with
+$r_1\ne1$, $[q]J=-w(r_1-1)$ is a unit ($r_1-1\in\{1,-2,-3\}$); for the remaining rows $r_1=1$, $r_2\in\{-1,-2\}$ and $[q^2]J=-2wr_2$ is a unit.
+At level one, two factors from $\Fr_\ell$ would leave weight $2$, impossible as $M_2(\SL)=0$ and the constant term of $\Fr_\ell$ is $1$. The
+$u\ge3$ statement is Theorem~\ref{thm:ps-general}.
+\end{proof}
+
+From now on $g=\eta$ and $\Fr_r$ denotes the ordinary Hecke image.
+
+\section{Quotients at shifted indices}\label{sec:quot}
+
+\begin{lemma}\label{lem:interp-shift}
+Let $c\in\Z$, $h,j_0\ge0$, $1\le n<\ell$, with $2(c+j_0k-h)\ge n$. For $j\ge j_0$ put
+$K^{(c)}_{j,h}=E^{-j}S\big(D^h(H_{c+jk-h}|U_\ell)\big)$. Then $\Delta_j^nK^{(c)}_{j,h}\equiv0\pmod{\ell^n}$, so these series are interpolated
+modulo $\ell^n$ by polynomials of degree $\le n-1$ from the nodes $j_0,\dots,j_0+n-1$.
+\end{lemma}
+
+\begin{proof}
+As in \cite[Lemma~5.1]{PartI}: a term with $d$ completion factors, $t$ raising factors and $v$ factors from $E^{-j}$ has valuation
+$\ge v+2d+t$ and degree $\le v+2d+t$ in $j$; adding the shift $c$ changes nothing. For $\ell\mid m$ the total valuation is
+$\ge v+t+2(c+jk-h)\ge n$, and since $2d<n\le2(c+j_0k-h)$ every retained exponent of $m$ is positive, so $m=0$ contributes nothing.
+\end{proof}
+
+\begin{theorem}\label{thm:quot1}
+Let $c\le1$, $1\le b\le k+c-1$, $J\ge b$, $\ell\nmid c+Jk-1$. Define, for $h=b-1,\dots,0$ and $j\ge1$, with $r=c+sk-h$,
+\[
+R_{j,h}=\sum_{s=1}^{b-h}L_{b-h,s}(j)\Big(\ell^hE^{b-s-h}B_{2r,h}(\Fr_r)-\sum_{t=1}^{b-h-1}\alpha_{r,t}R_{s,h+t}\Big),\qquad
+G_{c,J,b}=\sum_{h=0}^{b-1}\alpha_{c+Jk,h}R_{J,h}.
+\]
+Then $G_{c,J,b}\in M_{2c+b(\ell-1)}$ is integral and $\Fr_{c+Jk}\equiv E^{J-b}G_{c,J,b}\pmod{\ell^b}$.
+\end{theorem}
+
+\begin{proof}
+At every node $r\ge k+c-b+1\ge2$ and $1\le s+2h-2c+2\le2b-2c+1\le\ell-2$, so $\ell\nmid r-1$ and everything is integral; the weight is
+$2c+b(\ell-1)$. Lemma~\ref{lem:interp-shift} with $j_0=1$, $n=b-h$ applies because $2(k+c-h)\ge b-h$, and descending induction gives
+$R_{j,h}\equiv\ell^hE^{b-j}S(D^h(H_{c+jk-h}|U_\ell))\pmod{\ell^b}$; the discarded $V_\ell$ term at a node has valuation $\ge2c+2sk-1\ge2b+1$. Apply the
+bracket identity at $c+Jk$, drop derivative orders $\ge b$, and multiply by $E^{J-b}$; the final $V_\ell$ term vanishes since $J\ge b$.
+\end{proof}
+
+\begin{lemma}\label{lem:carry}
+Let $G$ be integral and holomorphic and $F=E^eG$. If $m+e\ge h$, then $E^mS(D^hF)$ is integral, holomorphic, and divisible by $E^{m+e-h}$.
+If $F_1\equiv E^eG\pmod{\ell^n}$ at equal weights, then $E^mS(D^h(E^eG))$ represents $E^mS(D^hF_1)$ modulo $\ell^n$.
+\end{lemma}
+
+\begin{proof}
+The coefficient of $E_2^j$ in $D^hF$ involves at most $h-j$ Serre derivatives, each lowering the visible power of $E$ by at most one. For the
+second claim write $F_1-E^eG=\ell^nL$; $L$ is integral and holomorphic by Lemma~2.1 of \cite{PartI}, and $S(D^hL)$ is integral by the formula for $B_{v,h}$.
+\end{proof}
+
+\subsection{The inverse at resonant rows}
+The row $x=1$ of $(\alpha_{x,t})$ is singular because the first bracket vanishes. Replace it by the identity row: $\alpha^\ast_{1,t}=[t=0]$, and
+$\alpha^\ast_{x,t}=\alpha_{x,t}$ for $x\ne1$. For $x\in\frac12\Z_{>0}$ let $g_{x,t}=\gamma_{x,t}$ for $0\le t\le2x-1$, except that for $x=n\in\Z$,
+\[
+g_{n,n}=-2\cdot6^n(n-1)\binom{2n-1}{n-1};
+\]
+all other $g_{x,t}$ are $0$.
+
+\begin{lemma}\label{lem:inv-star}
+For $x\in\frac12\Z_{>0}$ and $a\ge0$, $\sum_{t=0}^{\min(a,2x-1)}g_{x,t}\alpha^\ast_{x-t,a-t}=[a=0]$. Thus the inverse at $x$ uses only the rows
+$x,x-1,\dots,1-x$.
+\end{lemma}
+
+\begin{proof}
+For $x\notin\Z$ no denominator $x-t$ vanishes and $\gamma_{x,t}=0$ for $t\ge2x$, so this is Lemma~3.2 of \cite{PartI}. For $x=n$, take $x\to n$ in
+$\sum_t\gamma_{x,t}\alpha_{x-t,a-t}=[a=0]$. Only $t=n-1,n$ can be singular. For $a>n$ their extra contributions cancel because
+$\alpha_{1,j+1}=-6\frac{d}{dx}\alpha_{x,j}\big|_{x=0}$ ($j\ge1$) and $\Res_{x=n}\gamma_{x,n}=6\gamma_{n,n-1}$. For $a=n$, put $g=\gamma_{n,n-1}$ and use
+$\alpha_{1+z,1}=-6/z-18-12z$; the finite part of the two singular terms is
+$\FP_{x=n}\big(\gamma_{x,n}-18g-6\frac{d}{dx}\gamma_{x,n-1}\big)=-\frac{12(n-1)}ng$, which is the stated $g_{n,n}$. The other coefficients have their ordinary
+limits. (We have also verified the identity in exact arithmetic for $2x\le14$, $a\le11$.)
+\end{proof}
+
+\begin{theorem}\label{thm:quot2}
+The conclusion of Theorem~\ref{thm:quot1} also holds when $2\le c$, $2c\le b\le k+c-1$, $J\ge b$ and $\ell\nmid c+Jk-1$, with an explicit quotient
+constructed by induction on $c$.
+\end{theorem}
+
+\begin{proof}
+Keep the nodes and the final sum of Theorem~\ref{thm:quot1}; call the node expressions $N_{s,h}$ and put $r=c+sk-h$. Then $b\le\ell-3$, $r\ge2$, and
+$\ell\mid r-1$ exactly when $s=2(c-h-1)$, i.e.\ $r=(c-h-1)\ell+1$. At such a node $r<\ell^2$ and every $\Fr_v$ with $2\le v\le r$ is integral (the
+factor $\ell^t$ in $U_\ell$-images compensates $(r-1)\alpha_{r,t}$). Use the inverse expansion:
+\[
+N_{s,h}=\ell^hE^{b-s}S(D^h\Fr_r)+\ell^{h+1}\gamma_{r,1}E^{b-s}S(D^{h+1}\Fr_{r-1})+\sum_{t=2}^{b-h-2}\ell^{h+t}\gamma_{r,t}E^{b-s}S\big(D^{h+t}\widetilde{\Fr}_{r-t}\big),
+\]
+where $\widetilde\Fr_{r-t}=\Fr_{r-t}$ if $b-s\ge h+t+1$, and otherwise $\widetilde\Fr_{r-t}=E^eG_{c',s,n}$ with $n=b-h-t-1$, $c'=c-h-t$, $e=s-n$. That quotient exists
+by induction: $c'<c$, $e\ge1$, $1\le n\le k+c'-1$, and $n-2c'=b-2c+h+t-1\ge0$. Every term is holomorphic and a multiple of $E$: for the first two,
+$b-s-h=b-2c+h+2\ge h+2$; for a replaced term Lemma~\ref{lem:carry} applies with remaining exponent $1$. Since $\ell\gamma_{r,1}$ is integral and
+$\gamma_{r,t}\in\ell\Zl$ for $2\le t<\ell$, a replacement changes its term by a multiple of $\ell^{h+t+1+n}=\ell^b$. The omitted inverse terms and the $V_\ell$
+contributions have valuation $\ge b$ (for $t<\ell$ the omitted inverse coefficients have valuation $\ge1$; for $t\ge\ell$, \eqref{eq:gamma-def} and $r<\ell^2$ give valuation $\ge-1$, which the outside powers of $\ell$ absorb). Thus $N_{s,h}$
+represents $\ell^hE^{b-s}S(D^h(H_r|U_\ell))$ modulo $\ell^b$, and interpolation proceeds as before.
+\end{proof}
+
+\section{The residue at precision $\ell^{2u}$}\label{sec:residue}
+
+\begin{lemma}\label{lem:delta}
+$\delta/\ell\equiv E_2-E_2(\ell z)\pmod\ell$.
+\end{lemma}
+
+\begin{proof}
+Von Staudt--Clausen gives $(E-1)/\ell\equiv-2\sum\sigma_{\ell-2}(n)q^n$, so $\delta/\ell\equiv-24\sum n\sigma_{\ell-2}(n)q^n$. For $\ell\nmid n$, $d^{\ell-2}\equiv d^{-1}$
+and pairing $d$ with $n/d$ gives $n\sigma_{\ell-2}(n)\equiv\sigma_1(n)$; for $\ell\mid n$ both $n\sigma_{\ell-2}(n)$ and $\sigma_1(n)-\sigma_1(n/\ell)$ vanish modulo $\ell$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}]
+Put $b=2u$ and $W=2u\ell$. For $j\ge1$, $0\le h<b$, let $U_{j,h}=\ell^hE^{b-j}S\big(D^h(H_{u+jk-h}|U_\ell)\big)$. Theorem~\ref{thm:quot2} (or \ref{thm:quot1}) with
+$(c,b)=(u,2u)$ gives integral representatives $R_{j,h}$ of weight $W$ modulo $\ell^b$; its hypotheses hold because $u\le k-1$.
+
+\emph{Step 1: positive derivative order.} Every $R_{j,h}$ with $h\ge1$ is $\equiv0\pmod{(\ell^{b-1},E)}$. Indeed, at the last node $s=b-h$ the first term
+is $\ell^hB_{2r,h}(\Fr_r)$ with $r=u+sk-h$; for $h<b-1$, Theorem~\ref{thm:quot1} or \ref{thm:quot2} with $(c',J',b')=(u-h,b-h,b-h-1)$ gives one factor of $E$ modulo
+$\ell^{b-h-1}$, and Lemma~\ref{lem:carry} transports it. At the other regular nodes the first term contains $E$, and exceptional nodes are multiples of $E$.
+
+\emph{Step 2: cancellation at positive nodes.} Fix $1\le s<b$, $x=u-s/2>0$. Divide the classes of $N_{s,0},R_{s,1},\dots,R_{s,b-1}$ by $\ell^{b-1}$ and reduce modulo
+$(\ell,E)$ (legitimate by the torsion-freeness of $\mathcal M/(E)$); call them $p_0,\dots,p_{b-1}$, $p_a=0$ for $a\ge b$. For $0\le h\le2x-1$ the node $(s,h)$ is interior
+and its first term contains $E$, so $\sum_t\alpha_{x-h,t}p_{h+t}=0$ at nonresonant rows and $p_h=0$ at the resonant row $x-h=1$. These are the rows $\alpha^\ast$ of
+Lemma~\ref{lem:inv-star}, whose denominators are units since $2x-1<2u<\ell$. Hence $p_0=0$, i.e.\ $N_{s,0}\equiv0\pmod{(\ell^b,E)}$.
+
+\emph{Step 3: the zero node.} Applying $U_\ell$ to the inverse identity and keeping every $V_\ell$ term gives the exact identity
+\[
+H_u|U_\ell=\sum_{t=0}^{u-2}\gamma_{u,t}\ell^tD^t\Fr_{u-t}+b_u\ell^{u-1}(1+\ell)D^{u-1}E_2-\ell^{2u-1}H_u(\ell z).
+\]
+After completion and multiplication by $E^b$, all terms but the last have representatives divisible by $E$. For the last, the completion replaces $E_2(\ell z)$ by
+$E_2(\ell z)+\delta/\ell\equiv E_2$ (Lemma~\ref{lem:delta}); Frobenius and $E_{\ell+1}\equiv E_2$ give the representative
+$E^bS(H_u(\ell z))\equiv H_u(EE_{\ell+1},E_4^\ell,E_6^\ell)\pmod\ell$ of weight $W$, which reduces modulo $E$ to $J_u(E_4^\ell,E_6^\ell)=J_u^\ell$. So
+$U_{0,0}\equiv-\ell^{b-1}J_u^\ell\pmod{(\ell^b,E)}$.
+
+\emph{Step 4: interpolation to the target.} Lemma~\ref{lem:interp-shift} with $(c,h,j_0,n)=(u,0,0,2u)$ interpolates order zero from nodes $0,\dots,b-1$ (the nonunit
+contribution at $0$ has valuation $2u=b$). The coefficient of node $0$ at $j=b$ is $(-1)^{b-1}=-1$, so $U_{b,0}\equiv\ell^{b-1}J_u^\ell$. Since $u+bk=u\ell$ and
+$\alpha_{u\ell,t}\in\ell\Zl$ for $1\le t<b$, the bracket identity at $u\ell$ and Step~1 give $\Fr_{u\ell}\equiv\ell^{2u-1}J_u^\ell\pmod{(\ell^{2u},E)}$.
+
+\emph{Step 5: the criterion.} Reducing modulo $\ell^{b-1}$ gives a quotient. If $J_u\not\equiv0$, it has weight $2u<\ell-1$, so by (H1) and (H3) $E\nmid J_u^\ell$ and
+the residue is nonzero. If $J_u\equiv0$, the congruence itself supplies a quotient modulo $\ell^b$.
+\end{proof}
+
+\begin{proof}[Proof of the formulas for $J_u$ and Corollary~\ref{cor:small}]
+Write $H_u=\sum_jE_2^jh_j$ with modular $h_j$, so $J_u=h_0$ and $h_1=\partial H_u/\partial E_2|_{E_2=0}=u(2u-1)J_{u-1}$. For modular $h$ of weight $v$,
+$Dh=\partial_vh+\frac v{12}E_2h$ and $D(E_2h)=\frac{E_2^2-E_4}{12}h+E_2Dh$, so the $E_2$-free parts of $D(h_0)$ and $D(E_2h_1)$ are $\partial h_0$ and
+$-\frac{E_4}{12}h_1$, and higher $j$ contribute nothing. Taking $E_2$-free parts in $H_{u+1}=E_2H_u+24DH_u$ gives
+$J_{u+1}=24\partial_{2u}J_u-2u(2u-1)E_4J_{u-1}$.
+With $\partial_4E_4=-E_6/3$ and $\partial_6E_6=-E_4^2/2$ one gets $J_2=-2E_4$, $J_3=16E_6$, $J_4=-132E_4^2$, $J_5=1216E_4E_6$. Fermat gives $(-2)^\ell\equiv-2$ and
+$16^\ell\equiv16$. For (c), $1216=2^6\cdot19$ and $132=2^2\cdot3\cdot11$.
+\end{proof}
+
+\section{The exact count}\label{sec:count}
+
+\begin{theorem}\label{thm:initial}
+Let $2\le c\le k$, $1\le b\le c-1$, $J\ge b-1$, $\ell\nmid J-2c+2$. Define, for $h=b-1,\dots,0$, $j\ge0$, $r=c+sk-h$,
+\[
+V_{j,h}=\sum_{s=0}^{b-h-1}L^0_{b-h,s}(j)\Big(\ell^hE^{b-1-s-h}B_{2r,h}(\Fr_r)-\sum_{t=1}^{b-h-1}\alpha_{r,t}V_{s,h+t}\Big),\qquad
+G^{\mathrm{in}}_{c,J,b}=\sum_{h=0}^{b-1}\alpha_{c+Jk,h}V_{J,h}.
+\]
+Then $G^{\mathrm{in}}_{c,J,b}\in M_{2c+(b-1)(\ell-1)}$ and $\Fr_{c+Jk}\equiv E^{J-b+1}G^{\mathrm{in}}_{c,J,b}\pmod{\ell^b}$.
+\end{theorem}
+
+\begin{proof}
+Every node has $r\ge c-b+1\ge2$ and $2(c-b)\le2c-s-2h-2\le2c-2\le\ell-3$, with $2(r-1)\equiv2c-s-2h-2$, so all data are integral. Lemma~\ref{lem:interp-shift} with
+$j_0=0$, $n=b-h$ applies: the nonunit valuation is $\ge2(c-h)\ge b-h$, and a discarded $V_\ell$ term has valuation $\ge2c+2sk-1\ge b$. Descending induction gives
+$V_{j,h}\equiv\ell^hE^{b-1-j}S(D^h(H_{c+jk-h}|U_\ell))$, and the bracket identity at $c+Jk$ finishes.
+\end{proof}
+
+\begin{theorem}\label{thm:boundary}
+Let $2\le c\le k$, $J\ge c$, $\ell\nmid J-2c+2$. There is an explicit $Q^+_{c,J}\in M_{c(\ell+1)}$ with
+\[
+\Fr_{c+Jk}\equiv E^{J-c}Q^+_{c,J}\pmod{\ell^{c+1}},\qquad
+Q^+_{c,J}\equiv\ell^{c-1}\frac{J^{\underline c}}{2^{c-1}(J-2c+2)}R^c\pmod{(\ell^c,E)}.
+\]
+If $\ell\nmid J^{\underline c}$, exactly $J-c$ factors of $E$ can be extracted from $\Fr_{c+Jk}$ modulo $\ell^c$ and modulo $\ell^{c+1}$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thmA} from Theorem~\ref{thm:boundary}]
+Take $c=u$, $J=2u$, so $c+Jk=u\ell$ and $\frac{(2u)^{\underline u}}{2^{u-1}\cdot2}=\frac{(2u)!}{2^uu!}=(2u-1)!!$, a unit. The last assertion of Theorem~\ref{thmA} is
+Theorem~\ref{thm:initial} with $(c,J)=(u,2u)$.
+\end{proof}
+
+\subsection{The quotient modulo $\ell^c$ and its residue}
+Let $T_c=E^cS(D^{c-1}E_2)\in M_{c(\ell+1)}$. The top $E_2$-coefficient of $D^{c-1}E_2$ is $(c-1)!/12^{c-1}$, so
+$T_c\equiv\frac{(c-1)!}{12^{c-1}}R^c\pmod E$. Set $P^0_{j,c-1}=\ell^{c-1}T_c$ for all $j$, and for $h=c-2,\dots,0$
+\[
+P^0_{j,h}=\sum_{s=0}^{c-h-1}L^0_{c-h,s}(j)\Big(\ell^hE^{c-s-h}B_{2r,h}(\Fr_r)-\sum_{t=1}^{c-h-1}\alpha_{r,t}P^0_{s,h+t}\Big),\qquad
+Q^0_{c,J}=\sum_{h=0}^{c-1}\alpha_{c+Jk,h}P^0_{J,h}.
+\]
+All nonterminal indices are $\ge2$ with $1\le c-h-1\le2c-s-2h-2\le\ell-3$; the terminal index at $s=0$ is $1$, retained as $H_1=E_2$. As in Theorem~\ref{thm:initial},
+$P^0_{j,h}\equiv\ell^hE^{c-j}S(D^h(H_{c+jk-h}|U_\ell))\pmod{\ell^c}$ (at $h=c-1$ by Fermat and $E_2|U_\ell\equiv E_2$), so
+$\Fr_{c+Jk}\equiv E^{J-c}Q^0_{c,J}\pmod{\ell^c}$.
+
+For the residue, every first term contains $E$, and \eqref{eq:hyper} at the nodes gives by descending induction
+$P^0_{j,h}\equiv\ell^{c-1}\frac{(c-1)!}{12^{c-1}}b_{c-h}R^c\pmod{(\ell^c,E)}$; at node $s$ the argument of $\alpha$ is $\equiv c-h-s/2$. Finally the rational identity
+\begin{equation}\label{eq:102}
+\sum_{t=0}^{c-1}\alpha_{c-X/2,t}\,b_{c-t}=\frac{6^{c-1}}{(c-1)!}\cdot\frac{X^{\underline c}}{X-2c+2}
+\end{equation}
+(both sides times $X-2c+2$ have degree $\le c$, vanish at $X=0,\dots,c-1$, and the only pole, from $t=1$, has residue $12b_{c-1}$ at $X=2c-2$) at $X=J$ gives the residue
+of $Q^0_{c,J}$.
+
+\subsection{Lifting through the plateau}
+Let $Y_1=\vartheta_{\ell-1}\Fr_k$, $Y_2=\partial_{2\ell}Y_1$, $Y_{t+1}=\vartheta_{t(\ell+1)}Y_t$; then $Y_c\in M_{c(\ell+1)}$ and $Y_c\equiv D^c\Fr_k\pmod\ell$. Write
+$D^{c-1}\Fr_\ell=\sum_{t=0}^{c-1}E_2^tC_t$ with $C_{c-1}=a_c\Fr_\ell$, $a_c=(2\ell)_{c-1}/12^{c-1}\in\ell\Zl$, and with $G_\ell=2\Fr_{k+1}-R$ put
+\[
+\mathcal D_c=\sum_{t=0}^{c-2}E^{c-2-t}R^tC_t+a_cR^{c-1}G_\ell\in M_{c(\ell+1)}.
+\]
+Since $\Fr_\ell\equiv EG_\ell\pmod{\ell^2}$ (Theorem~\ref{thm:ps12} with $J=0$) and $a_c\in\ell\Zl$, $E^{c-2}S(D^{c-1}\Fr_\ell)\equiv\mathcal D_c\pmod{\ell^3}$.
+Define $P^+_{0,c}=0$, $P^+_{j,c}=\ell^cY_c$ ($j\ge1$),
+$P^+_{j,c-1}=\ell^{c-1}\big((1-j)(1+\ell)T_c+jB_{\ell+1,c-1}(\Fr_{k+1})\big)$, the exceptional node
+\[
+N^+_{2,c-2}=\ell^{c-2}\big(B_{2\ell+2,c-2}(\Fr_{\ell+1})+6(\ell+1)(2\ell+1)\mathcal D_c\big),
+\]
+and for the other $0\le h\le c-2$, $0\le s\le c-h$,
+\begin{gather*}
+N^+_{s,h}=\ell^hE^{c-s-h}B_{2r,h}(\Fr_r)-\sum_{t=1}^{c-h}\alpha_{r,t}P^+_{s,h+t},\\
+P^+_{j,h}=\sum_{s=0}^{c-h}L^0_{c+1-h,s}(j)N^+_{s,h},\qquad Q^+_{c,J}=\sum_{h=0}^c\alpha_{c+Jk,h}P^+_{J,h}.
+\end{gather*}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+\emph{The congruence.} The endpoint $h=c$ follows from $D^c(H_0|U_\ell)=0$ and $H_{jk}|U_\ell\equiv\Fr_k\pmod\ell$ for $j\ge1$. At order $c-1$, node $0$ uses
+$E_2|U_\ell=(1+\ell)E_2-\ell E_2(\ell z)$ (the omitted part has valuation $\ge2c-1\ge c+1$), and at node $1$, $\alpha_{k+1,1}\in\ell\Zl$ kills the endpoint correction
+modulo $\ell^{c+1}$; linear interpolation gives $P^+_{j,c-1}$. The exceptional node $r=\ell+1$ follows from \cite[Lemma~8.3]{PartI} (with $h=c-2\le k-2$) and the
+congruence for $\mathcal D_c$. At other nodes $2c-s-2h-2\in[1,\ell-3]$, so all data are integral; the nonunit valuation is $\ge2(c-h)\ge c+1-h$, so interpolation from
+$0,\dots,c-h$ is valid, and omitted $V_\ell$ terms have valuation $\ge2c+2sk-1\ge c+1$. Descending induction gives
+$P^+_{j,h}\equiv\ell^hE^{c-j}S(D^h(H_{c+jk-h}|U_\ell))\pmod{\ell^{c+1}}$, and the bracket identity at the target proves the congruence.
+
+\emph{The residue and sharpness.} Reduction gives $Q^+_{c,J}\equiv Q^0_{c,J}\pmod{\ell^c}$, so the residue is as computed above. By (H2) $E\nmid R^c$, and
+$\mathcal M/(E)$ has no $\ell$-torsion, so if $\ell\nmid J^{\underline c}$ the residue is nonzero; one more factor of $E$ would make it zero. This proves sharpness modulo
+$\ell^c$, hence modulo $\ell^{c+1}$.
+\end{proof}
+
+\section{Computations}\label{sec:comp}
+
+For Table~\ref{tab:data} we computed $F_r$ from its coefficient formula
+\[
+[q^N]F_r=\sum_m(-1)^mp\Big(N-\frac{m(3m+1)}2\Big)\sum_t\alpha_{r,t}N^t(6m+1)^{2r-2t},
+\]
+applied $T_\ell$, multiplied by $E^{-e}$ as a power series modulo $\ell^a$, and tested
+membership in the integral lattice of $M_{2r-e(\ell-1)}$ via the triangular basis $\Delta^jE_4^aE_6^b$, using $42$ coefficients (beyond the Sturm bound in every case).
+The same scripts confirm $F_2=E_4$, Theorem~\ref{thm:ps12} for $g=\eta$ with $\ell=7,11,13$, and the identities \eqref{eq:hyper}, \eqref{eq:102} and
+Lemma~\ref{lem:inv-star} in exact rational arithmetic.
+
+\subsection*{AI assistance}
+OpenAI ChatGPT and Anthropic Claude assisted with literature search, proof exploration, verification code, and the organization and language of the manuscript.
+The author is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{ACW} S.~Ahlgren, C.~Castillo and C.~Williams, Eisenstein series modulo prime powers, \emph{Proc. Amer. Math. Soc. Ser. B} \textbf{13} (2026), 1--13.
+\bibitem{ARR} S.~Ahlgren, M.~Raum and O.~K.~Richter, Theta cycles of modular forms modulo $p^2$, arXiv:2604.06049 (2026).
+\bibitem{KM} N.~M.~Katz and B.~Mazur, \emph{Arithmetic Moduli of Elliptic Curves}, Ann. of Math. Stud. \textbf{108}, Princeton, 1985.
+\bibitem{PartI} Anonymous, How many Eisenstein denominators does a partition progression need? (Part~I), preprint (2026).
+\bibitem{PartII} Anonymous, Prime-power numerators for reciprocal theta series (Part~II), preprint (2026).
+\bibitem{Wang} W.~Wang, Explicit constructions for Ramanujan-type congruences, arXiv:2606.19008v2 (2026).
+\end{thebibliography}
+
+\end{document}

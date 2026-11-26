@@ -1,0 +1,334 @@
+\documentclass[11pt]{amsart}
+\input{preamble}
+
+\title[Prime-power numerators for reciprocal theta series]{Prime-power numerators for reciprocal theta series, with an application to the weighted-trace congruences}
+\author{}
+\subjclass[2020]{Primary 11F33; Secondary 11P83, 11F37}
+\keywords{Partition congruences, overpartitions, eta-quotients, Rankin--Cohen brackets, modular forms modulo prime powers}
+\date{Revised version, November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Wang recently gave a uniform construction of the modular form that represents, modulo a prime $\ell$, the progression series of a
+\emph{reciprocal theta series} $1/g$: the partition function, overpartitions, $\mathrm{pod}(n)$, and eleven further eta-quotients.
+We lift this construction to every precision $\ell^a$ with $a\le(\ell-3)/2$. The output is an explicit holomorphic modular form $M$ of
+weight $a(\ell-1)$ on the original group with $E_{\ell-1}^{\,a}A_{g,\ell}\equiv M\pmod{\ell^a}$. Modulo $\ell^2$ the answer is a short
+closed formula involving three Rankin--Cohen brackets and one derivative. Consequences include a finite Sturm-type test for congruences
+among these series modulo $\ell^a$, and a reformulation of the Bringmann--Craig--Ono weighted-trace congruence that adds its
+correction term modulo $\ell^2$ and pins down its scalar.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Reciprocal theta series}
+Many partition generating functions are reciprocals of theta series. The partition function has
+$\sum p(n)q^{n-1/24}=1/\eta(z)$ with $\eta=\sum_m(-1)^mq^{(6m+1)^2/24}$; overpartitions have
+$\sum\overline p(n)q^n=\eta(2z)/\eta(z)^2=1/\sum_m(-1)^mq^{m^2}$. Wang \cite{Wang} lists fourteen such eta-quotients
+(Table~\ref{tab:eta}) and shows that, for each, the series along the progression determined by $\ell$ is congruent modulo $\ell$ to an
+explicit modular form built from Rankin--Cohen brackets. This paper continues that construction to higher powers of $\ell$.
+
+The guiding observation is that Wang's argument discards higher-order terms of a \emph{bracket identity}
+(Lemma~\ref{lem:bracket}). Each discarded term is a derivative, and after extracting coefficients at multiples of $\ell$ a $j$-th derivative
+acquires a factor $\ell^j$. So keeping one more term gives the answer modulo $\ell^2$, keeping two gives $\ell^3$, and so on, as long as
+the resulting terms can be made modular of a single weight.
+
+\subsection{Setup}
+Let $N,w\ge1$ and let $\ell\ge5$ be a prime with $\ell\nmid Nw$. Let $g$ be a holomorphic form of weight $1/2$ on $\Gamma_0(N)$ with some
+multiplier, nonvanishing on $\Hb$, and put $f=1/g$. We assume:
+\begin{enumerate}[label=(T\arabic*)]
+\item \emph{Theta expansion:} $g=\sum_{m\in\Z}b(m)q^{m^2/w}=q^{t/w}G(q)$ with $G\in1+q\Zl[[q]]$, $b(m)\in\Zl$, $t\ge0$.
+\item \emph{Scaling:} $b(\ell m)=\chi_\ell b(m)$ for all $m$, with $\chi_\ell\in\Zl^\times$, and $s_\ell=t(\ell^2-1)/w\in\Z$.
+\end{enumerate}
+Writing $G^{-1}=\sum a(n)q^n$, the progression series is
+\[
+A_{g,\ell}=G(q^\ell)\sum_{n\ge0}a(\ell n-s_\ell)q^n=\big(f(z)g(\ell^2z)\big)\big|U_\ell .
+\]
+For $g=\eta$ one has $(N,w)=(1,24)$, $\chi_\ell=(12/\ell)$, and $A_{\eta,\ell}=\prod(1-q^{\ell n})\sum p(\ell n-\frac{\ell^2-1}{24})q^n$.
+
+For $r\ge2$ define the normalized brackets and their Hecke images
+\[
+F^{(g)}_r=\frac{w^r}{C_r}[f,g]_r,\quad C_r=\binom{2r-2}{r-2},\qquad \Fr^{(g)}_r=F^{(g)}_r|T_\ell,
+\]
+where $[f,g]_r$ is the Rankin--Cohen bracket with weights $-1/2$ and $1/2$. The multipliers cancel, so $F^{(g)}_r\in M_{2r}(\Gamma_0(N))$;
+its order at every cusp is at least $\operatorname{ord}(f)+\operatorname{ord}(g)=0$ \cite[Lemma~7]{Wang}.
+
+\subsection{Results}
+Let $k=(\ell-1)/2$ and $E=E_{\ell-1}$, so that $E\equiv1\pmod\ell$.
+
+\begin{maintheorem}[Prime-square lift]\label{thmA}
+Under \textup{(T1)}, \textup{(T2)}, with $L=H^{(g)}_1$ if $\ell=5$ and $L=F^{(g)}_{k-1}$ if $\ell\ge7$,
+\[
+\chi_\ell A_{g,\ell}\equiv1+F^{(g)}_{2k}|U_\ell-2F^{(g)}_k|U_\ell-\frac{\ell w}{24}D(L|U_\ell)\pmod{\ell^2}.
+\]
+For $\ell\ge7$ this becomes a single modular quotient:
+\[
+\chi_\ell E^2A_{g,\ell}\equiv E^2+Y-2EX-\frac{\ell w}{24}\Big(E\partial_{\ell-3}Z+\frac{\ell-3}{12}E_{\ell+1}Z\Big)\pmod{\ell^2},
+\]
+where $X=\Fr^{(g)}_k$, $Y=\Fr^{(g)}_{2k}$, $Z=\Fr^{(g)}_{k-1}$. The right side lies in $M_{2\ell-2}(\Gamma_0(N))\cap\Zl[[q]]$.
+\end{maintheorem}
+
+Reducing modulo $\ell$ recovers Wang's Type~I formula, including its scalar (Remark~\ref{rem:wang}).
+
+\begin{maintheorem}[All precisions below $(\ell-1)/2$]\label{thmB}
+For $1\le a\le(\ell-3)/2$ there is an explicit $M_{g,\ell,a}\in M_{a(\ell-1)}(\Gamma_0(N))\cap\Zl[[q]]$, built from at most
+$a(a+1)/2$ Hecke images $\Fr^{(g)}_r$ and derivatives of order $<a$, with
+\[
+\chi_\ell E^aA_{g,\ell}\equiv M_{g,\ell,a}\pmod{\ell^a}.
+\]
+\end{maintheorem}
+
+\begin{corollary}[Finite test]\label{cor:test}
+Let $g_1,\dots,g_n$ satisfy \textup{(T1)}, \textup{(T2)} at levels dividing $N$, let $\lambda_i\in\Zl$ and $1\le a\le(\ell-3)/2$. Then
+$\sum\lambda_iA_{g_i,\ell}\equiv0\pmod{\ell^a}$ if and only if its coefficients through $q^{B_a}$ vanish modulo $\ell^a$, where
+$B_a=\big\lfloor\frac{a(\ell-1)}{12}[\SL:\Gamma_0(N)]\big\rfloor$. For the fourteen eta-quotients of Table~\ref{tab:eta}, $B_a=2a(\ell-1)$ works.
+\end{corollary}
+
+The last application concerns the weighted-trace congruence of Bringmann, Craig and Ono \cite{BCO}, which expresses $A_{\eta,\ell}$ modulo
+$\ell$ through the cusp form $T_{\ell-1}=C_k(F_k-E_{\ell-1})$. Theorem~\ref{thmA} gives the next term (Corollary~\ref{cor:trace}).
+
+\begin{maintheorem}[The weighted-trace congruence modulo $\ell^2$]\label{thmC}
+Let $\epsilon_\ell=(12/\ell)$, $\mathcal T_\ell=T_{\ell-1}|U_\ell$, $c^\ast_\ell=-\epsilon_\ell/C_k$, and $\Phi_\ell=\ell^{-1}(F_{\ell-1}-F_k)|U_\ell$
+\textup{(}an integral series\textup{)}. Then
+\[
+A_{\eta,\ell}\equiv c^\ast_\ell\mathcal T_\ell+\ell\epsilon_\ell\Big(\Phi_\ell+2\sum_{n\ge1}\sigma_{\ell-2}(n)q^n-D(L|U_\ell)\Big)\pmod{\ell^2}.
+\]
+In particular $A_{\eta,\ell}\equiv c^\ast_\ell\mathcal T_\ell\pmod\ell$ with $c^\ast_\ell\equiv-\frac83\big(\frac{-12}\ell\big)$.
+\end{maintheorem}
+
+\subsection{Companion papers}
+Part~I \cite{PartI} studies the least power of $E$ needed for the ordinary partition series and shows that Theorem~\ref{thmB} cannot be
+extended to $a=(\ell-1)/2$ without an extra factor of $E$. Part~III \cite{PartIII} studies Eisenstein factors in the Hecke images
+$\Fr_{u\ell}$. The present paper is self-contained except that the interpolation lemma is quoted from Part~I, where it is proved for
+$w=24$; we indicate the (notational) changes for general $w$.
+
+\section{The bracket identity for a reciprocal pair}
+
+Put $H^{(g)}_r=f\,(wD)^rg$. Since $(wD)^r$ multiplies the coefficient of $q^{m^2/w}$ by $m^{2r}$, the $H^{(g)}_r$ are integral power series.
+The logarithmic derivative of $g$ shows that $H^{(g)}_1-\frac w{24}E_2\in M_2(\Gamma_0(N))$, and $H^{(g)}_{r+1}=H^{(g)}_1H^{(g)}_r+wDH^{(g)}_r$,
+so $H^{(g)}_r$ is a holomorphic quasimodular form of weight $2r$.
+
+\begin{lemma}\label{lem:bracket}
+For $r\ge2$, $F^{(g)}_r=\sum_{j=0}^r\alpha_{r,j}(w)D^jH^{(g)}_{r-j}$ with
+\[
+\alpha_{r,j}(w)=\frac{(-w)^j}{C_r}\binom{r-\frac12}{j}\binom{2r-j-2}{r-j}=\frac{(-w)^j}{(r-1)2^{2r-1}}\sum_{s=j}^r(2s-1)\binom sj\binom{2r}{2s}.
+\]
+In particular $\alpha_{r,0}=1$, $\alpha_{r,1}(w)=-\frac{wr(2r-1)}{4(r-1)}$, and all $\alpha_{r,j}(w)$ are $\ell$-integral when $\ell\nmid r-1$.
+\end{lemma}
+
+\begin{proof}
+By the product rule, $D^sf\,D^{r-s}g=\sum_{j=0}^s(-1)^{s-j}\binom sjD^j(fD^{r-j}g)$. Insert this into the bracket and sum over $s$ with
+Vandermonde's identity to get the first formula. The second follows from the half-integer identity
+$\frac1{C_r}\binom{r-3/2}{r-s}\binom{r-1/2}s=\frac{(2s-1)\binom{2r}{2s}}{(r-1)2^{2r-1}}$, as in \cite[Lemma~3.1]{PartI}. Its denominators
+divide $(r-1)2^{2r-1}$.
+\end{proof}
+
+For later use: since $k\equiv-\frac12$ and $2k\equiv-1\pmod\ell$,
+\begin{equation}\label{eq:alphas}
+\alpha_{k,1}(w)\equiv\frac w6,\qquad \alpha_{2k,1}(w)\equiv\frac{3w}8\pmod\ell .
+\end{equation}
+
+\section{The prime-square lift}
+
+\subsection{The filter}
+\begin{lemma}\label{lem:filter}
+$\chi_\ell A_{g,\ell}\equiv(1-2H^{(g)}_k+H^{(g)}_{2k})|U_\ell\pmod{\ell^2}$.
+\end{lemma}
+
+\begin{proof}
+For every integer $x$, $(1-x^{\ell-1})^2$ is congruent modulo $\ell^2$ to $1$ if $\ell\mid x$ and to $0$ otherwise. Applying this to the
+theta indices,
+\[
+g-2(wD)^kg+(wD)^{2k}g\equiv\sum_{\ell\mid m}b(m)q^{m^2/w}=\chi_\ell\,g(\ell^2z)\pmod{\ell^2}
+\]
+by (T2). Multiply by $f$ and apply $U_\ell$.
+\end{proof}
+
+\begin{proof}[Proof of the first part of Theorem~\ref{thmA}]
+By Lemma~\ref{lem:bracket} and $(D^ju)|U_\ell=\ell^jD^j(u|U_\ell)$, for $r=k,2k$,
+\[
+H^{(g)}_r|U_\ell\equiv F^{(g)}_r|U_\ell-\ell\alpha_{r,1}(w)D(H^{(g)}_{r-1}|U_\ell)\pmod{\ell^2}.
+\]
+Fermat's theorem gives $H^{(g)}_{2k-1}\equiv H^{(g)}_{k-1}\pmod\ell$. By \eqref{eq:alphas} the total derivative coefficient in
+Lemma~\ref{lem:filter} is $2\cdot\frac w6-\frac{3w}8=-\frac w{24}$. For $\ell\ge7$, replace $H^{(g)}_{k-1}|U_\ell$ by $F^{(g)}_{k-1}|U_\ell$
+modulo $\ell$; for $\ell=5$ keep $H^{(g)}_1$.
+\end{proof}
+
+\begin{remark}[Comparison with Wang]\label{rem:wang}
+Modulo $\ell$, Lemma~\ref{lem:bracket} and Fermat give $F^{(g)}_{2k}|U_\ell\equiv F^{(g)}_k|U_\ell$, so Theorem~\ref{thmA} reduces to
+$\chi_\ell A_{g,\ell}\equiv1-F^{(g)}_k|U_\ell$. Since $C_k\equiv\frac38\big(\frac{-1}\ell\big)$ and
+$w^k/C_k\equiv\frac83\big(\frac{-w}\ell\big)\pmod\ell$, this is \cite[Thm.~1 and (9)]{Wang}, scalar included.
+\end{remark}
+
+\subsection{One weight}
+\begin{proof}[Proof of the second part of Theorem~\ref{thmA}]
+Write $J=E\partial_vZ+\frac v{12}E_{\ell+1}Z$ with $v=\ell-3$. Both terms have weight $2\ell-2$, and $J\equiv DZ\pmod\ell$ because
+$E_{\ell-1}\equiv1$ and $E_{\ell+1}\equiv E_2\pmod\ell$ \cite{Serre}. All weights before $T_\ell$ are at least $4$, so $T_\ell$ may replace
+$U_\ell$ modulo $\ell^2$ (the difference carries $\ell^{2r-1}$). Hence $\chi_\ell A_{g,\ell}\equiv1+Y-2X-\frac{\ell w}{24}DZ$. Since
+$Y\equiv X$ and $E\equiv1\pmod\ell$,
+\[
+E^2(1+Y-2X)-(E^2+Y-2EX)=(E-1)\big((E+1)(Y-X)-(E-1)X\big)\equiv0\pmod{\ell^2},
+\]
+and the derivative term may be replaced by $-\frac{\ell w}{24}J$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:test} for $a=2$]
+Multiplying by the unit $E^2$, the series becomes congruent to a holomorphic form of weight $2\ell-2$ on $\Gamma_0(N)$, to which Sturm's theorem
+\cite{Sturm} applies (twice, for the modulus $\ell^2$). The general case is identical, using Theorem~\ref{thmB}.
+\end{proof}
+
+\section{Applications}
+
+\subsection{Fourteen eta-quotients}
+Write $\eta_j=\eta(jz)$. Table~\ref{tab:eta} reproduces the list in \cite[App.~A]{Wang}; the last column gives $d$ with $\chi_\ell=(d/\ell)$.
+Each row satisfies (T1), (T2) for every prime $\ell\ge5$: the theta coefficients have denominators at most $2$, and the unit parts of the
+eta-products have integer coefficients. All levels divide $12$.
+
+\begin{table}[ht]
+\caption{Reciprocal theta eta-quotients.}\label{tab:eta}
+\begin{tabular}{@{}rlccc@{\qquad}rlccc@{}}
+\toprule
+& $g$ & $N$ & $w$ & $d$ & & $g$ & $N$ & $w$ & $d$\\
+\midrule
+1&$\eta_1$&1&24&3 & 8&$\eta_2^2\eta_3/(\eta_1\eta_6)$&6&1&1\\
+2&$\eta_1^2/\eta_2$&2&1&1 & 9&$\eta_2\eta_3^2/(\eta_1\eta_6)$&6&24&1\\
+3&$\eta_2^2/\eta_1$&2&8&1 & 10&$\eta_1\eta_6^2/(\eta_2\eta_3)$&6&3&1\\
+4&$\eta_1\eta_4/\eta_2$&4&8&2 & 11&$\eta_1\eta_4\eta_6^2/(\eta_2\eta_3\eta_{12})$&12&1&1\\
+5&$\eta_2^3/(\eta_1\eta_4)$&4&24&6 & 12&$\eta_2^2\eta_3\eta_{12}/(\eta_1\eta_4\eta_6)$&12&3&1\\
+6&$\eta_2^5/(\eta_1^2\eta_4^2)$&4&1&1 & 13&$\eta_2^5\eta_3\eta_{12}/(\eta_1^2\eta_4^2\eta_6^2)$&12&8&2\\
+7&$\eta_1^2\eta_6/(\eta_2\eta_3)$&6&8&1 & 14&$\eta_1\eta_4\eta_6^5/(\eta_2^2\eta_3^2\eta_{12}^2)$&12&24&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Overpartitions and $\mathrm{pod}$]
+For row $2$, $a(n)=\overline p(n)$ and
+\[
+A_{g,\ell}=\frac{(q^\ell;q^\ell)_\infty^2}{(q^{2\ell};q^{2\ell})_\infty}\sum_{n\ge0}\overline p(\ell n)q^n .
+\]
+For row $4$, $a(n)=\mathrm{pod}(n)$ counts partitions with no repeated odd part, and
+\[
+A_{g,\ell}=\frac{(q^\ell;q^\ell)_\infty(q^{4\ell};q^{4\ell})_\infty}{(q^{2\ell};q^{2\ell})_\infty}\sum_{n\ge0}\mathrm{pod}\Big(\ell n-\frac{\ell^2-1}8\Big)q^n .
+\]
+The derivative factors $-\ell w/24$ in Theorem~\ref{thmA} are $-\ell/24$ and $-\ell/3$, respectively. We have checked the overpartition
+case of Theorem~\ref{thmA} numerically for $\ell=5,7,11,13$.
+\end{example}
+
+For the ordinary partition series ($g=\eta$), Theorem~\ref{thmA} gives, for instance,
+$A_{13}\equiv(11\Delta E_4^3+36\Delta^2)/E_{12}^2\pmod{13^2}$; see \cite[\S4]{PartI}.
+
+\subsection{The weighted-trace congruence}\label{sec:trace}
+For $r\ge2$, the cusp form $T_{2r}=C_r(F_r-E_{2r})$ is the weighted-trace form of \cite{GOSS} in the normalization of their recurrence; this
+equation defines it without choosing a basis. Since $C_k=\binom{\ell-3}{(\ell-5)/2}$ is a unit, $c^\ast_\ell=-\epsilon_\ell/C_k\in\Zl$.
+
+\begin{corollary}\label{cor:trace}
+Theorem~\ref{thmC} holds.
+\end{corollary}
+
+\begin{proof}
+First, $\Phi_\ell$ is integral: $F_{2k}|U_\ell\equiv H_{2k}|U_\ell\equiv H_k|U_\ell\equiv F_k|U_\ell\pmod\ell$. Since $2k=\ell-1$, the right side of
+Theorem~\ref{thmA} for $g=\eta$ equals $\epsilon_\ell\big(1-F_k|U_\ell+\ell\Phi_\ell-\ell D(L|U_\ell)\big)$. Substitute
+$F_k=E_{\ell-1}+T_{\ell-1}/C_k$. By von Staudt--Clausen, $\ell B_{\ell-1}\equiv-1\pmod\ell$, so
+\[
+\frac{1-E_{\ell-1}|U_\ell}{\ell}=\frac{2(\ell-1)}{\ell B_{\ell-1}}\sum_{n\ge1}\sigma_{\ell-2}(\ell n)q^n\equiv2\sum_{n\ge1}\sigma_{\ell-2}(n)q^n\pmod\ell,
+\]
+because divisors divisible by $\ell$ contribute $0$ modulo $\ell$.
+\end{proof}
+
+The correction thus consists of a divided congruence between two explicit modular forms, an explicit divisor sum, and weighted coefficients
+of one lower-weight form. For $\ell\ge7$ the last is, with $v=\ell-3$,
+\[
+[q^n]D(L|U_\ell)=n\Big(-\frac{2v}{B_v}\sigma_{v-1}(\ell n)+\frac{[q^{\ell n}]T_v}{C_{k-1}}\Big)\qquad(n\ge1),
+\]
+an identity over $\Q$ whose sum, but not necessarily each summand, is $\ell$-integral.
+
+\begin{remark}[The scalar]\label{rem:scalar}
+Modulo $\ell$, Theorem~\ref{thmC} reads $A_{\eta,\ell}\equiv-\frac83\big(\frac{-12}\ell\big)\mathcal T_\ell$, using
+$C_k\equiv\frac38(\frac{-1}\ell)$. The sign is forced by the restriction of the pentagonal series to indices divisible by $\ell$, through
+$\epsilon_\ell=(12/\ell)$ in Lemma~\ref{lem:filter}. We have confirmed numerically that $A_{\eta,\ell}\equiv\epsilon_\ell(E_{\ell-1}-\Fr_k)\pmod\ell$ for
+$\ell=13,17,19,23$, which covers both classes $\ell\equiv1,2\pmod3$. Our reading of the trace normalization in \cite[Thm.~1.1]{BCO} gives the scalar
+$-8/3$ modulo $\ell$, which would differ from ours by the factor $(-12/\ell)=(-3/\ell)$, i.e.\ by a sign when $\ell\equiv2\pmod3$. This
+discrepancy may be one of normalization, and we record it only so that readers comparing the two statements can reconcile the
+scalars.
+\end{remark}
+
+\section{Higher precision}
+
+\subsection{Tools}
+We use the following objects from \cite[\S5]{PartI}, with $24$ replaced by $w$ throughout.
+\begin{itemize}
+\item $R=EE_2-\frac{12DE}{\ell-1}\in M_{\ell+1}$ and $\delta=R/E-E_2\in\ell\Zl[[q]]$.
+\item The substitution $S$, replacing $E_2$ by $R/E$, and the pole-clearing operator $B_{v,h}(F)=E^hS(D^hF)\in M_{v+h(\ell+1)}(\Gamma_0(N))$,
+given by the explicit integral formula \cite[(5.1)]{PartI}.
+\item The completion $\widehat H^{(g)}_r=\sum_d\binom rd(r-\frac12)^{\underline d}(\frac{wY}{12})^dH^{(g)}_{r-d}$ with $Y=-3/(\pi\operatorname{Im}z)$,
+which follows from $\partial H^{(g)}_r/\partial E_2=\frac w{12}r(r-\frac12)H^{(g)}_{r-1}$, and its consequence
+$S(H^{(g)}_r|U_\ell)=\sum_d\binom rd(r-\frac12)^{\underline d}(\frac{\ell w\delta}{12})^d(H^{(g)}_{r-d}|U_\ell)$ with integral coefficients.
+\item The coefficients $\alpha_{r,t}=\alpha_{r,t}(w)=(-w)^t\binom rt(r-\frac12)^{\underline t}/(2r-2)^{\underline t}$ and the Lagrange polynomials
+$L_{n,s}(X)=\prod_{u\ne s}\frac{X-u}{s-u}$ on the nodes $1,\dots,n$.
+\end{itemize}
+
+\begin{lemma}[Interpolation]\label{lem:interp}
+Suppose $\ell\ge2a+1$ and $0\le h<a$, and put
+\begin{gather*}
+K_{j,h}=E^{-j}S\big(D^h(H^{(g)}_{jk-h}|U_\ell)\big).\\
+\intertext{Then}
+K_{j,h}\equiv\sum_{s=1}^{a-h}L_{a-h,s}(j)K_{s,h}\pmod{\ell^{a-h}},\\
+\chi_\ell A_{g,\ell}\equiv1+\sum_{j=1}^a(-1)^j\binom ajK_{j,0}\pmod{\ell^a}.
+\end{gather*}
+\end{lemma}
+
+This is \cite[Lemma~5.1]{PartI} for general $w$. The proof there uses only (T1), (T2) and the completion formula, so it applies verbatim: the factor $(6m+1)^{2r}$ becomes $m^{2r}$, and
+in the last step the theta scaling (T2) replaces the pentagonal identity.
+
+\subsection{The construction}
+Assume $\ell\ge2a+3$. Define forms $R_{j,h}$ for $j\ge0$ and $h=a-1,\dots,0$ by $n=a-h$, $r=sk-h$, and
+\begin{equation}\label{eq:rec}
+R_{j,h}=\sum_{s=1}^nL_{n,s}(j)\Big(\ell^hE^{a-s-h}B_{2r,h}\big(\Fr^{(g)}_r\big)-\sum_{t=1}^{n-1}\alpha_{r,t}R_{s,h+t}\Big).
+\end{equation}
+Since $2(r-1)\equiv-(s+2h+2)\pmod\ell$ and $3\le s+2h+2\le2a+1<\ell$, all $\alpha_{r,t}$ and $F^{(g)}_r$ involved are integral.
+
+\begin{proof}[Proof of Theorem~\ref{thmB}]
+Set $M_{g,\ell,a}=E^a-R_{0,0}$. The first term in \eqref{eq:rec} has weight $(a-s-h)(\ell-1)+2r+h(\ell+1)=a(\ell-1)$, and descending
+induction shows that each $R_{j,h}$ is integral, divisible by $\ell^h$, and of weight $a(\ell-1)$.
+
+We prove $R_{j,h}\equiv\ell^hE^aK_{j,h}\pmod{\ell^a}$ for $j\ge1$, again by descending induction. For $r=sk-h$, Lemma~\ref{lem:bracket} after $U_\ell$ gives
+$D^h(F^{(g)}_r|U_\ell)=D^h(H^{(g)}_r|U_\ell)+\sum_{t\ge1}\ell^t\alpha_{r,t}D^{h+t}(H^{(g)}_{r-t}|U_\ell)$. Apply $S$ and multiply by $\ell^hE^{a-s}$. Terms
+with $t\ge a-h$ vanish modulo $\ell^a$ by integrality of completions; the remaining ones are the inductive hypotheses. Replacing $U_\ell$ by $T_\ell$
+discards a term with factor $\ell^{2sk-h-1}$, and $2sk-h-1\ge\ell-h-2\ge a$. This gives the value at each node, and Lemma~\ref{lem:interp} gives all $j$.
+
+Finally, by Lemma~\ref{lem:interp}, $\chi_\ell E^aA_{g,\ell}\equiv E^a+\sum_{j=1}^a(-1)^j\binom ajR_{j,0}$, and since $R_{j,0}$ has degree $\le a-1$ in $j$,
+the alternating sum equals $-R_{0,0}$.
+\end{proof}
+
+\begin{example}[The first two precisions]
+For $a=1$ the numerator is $E-\Fr^{(g)}_k$. For $a=2$, $R_{j,1}=\ell B_{\ell-3,1}(\Fr^{(g)}_{k-1})$ for all $j$, and linear interpolation gives
+\[
+M_{g,\ell,2}=E^2+\Fr^{(g)}_{2k}-2E\Fr^{(g)}_k+\ell\big(2\alpha_{k,1}-\alpha_{2k,1}\big)B_{\ell-3,1}\big(\Fr^{(g)}_{k-1}\big),
+\]
+which agrees with Theorem~\ref{thmA} modulo $\ell^2$ since $2\alpha_{k,1}-\alpha_{2k,1}\equiv-w/24$ and $B_{\ell-3,1}(Z)\equiv J\pmod\ell$.
+\end{example}
+
+\begin{proof}[Proof of Corollary~\ref{cor:test}]
+Multiply $\sum\lambda_iA_{g_i,\ell}$ by $E^a$ and apply Theorem~\ref{thmB} to obtain a form of weight $a(\ell-1)$ on $\Gamma_0(N)$; apply Sturm's theorem.
+For the eta-quotients, $N\mid12$ and $[\SL:\Gamma_0(12)]=24$. If moreover $\sum\lambda_iA_{g_i,\ell}\equiv0\pmod{\ell^{a-1}}$, then
+$\ell^{1-a}\sum\lambda_i\chi_{i,\ell}^{-1}M_{g_i,\ell,a}$ is an integral modular form congruent to $\ell^{1-a}\sum\lambda_iA_{g_i,\ell}$ modulo $\ell$,
+which gives an explicit modular description of the first nonzero digit.
+\end{proof}
+
+\subsection*{Computational methods and AI assistance}
+Exact arithmetic scripts accompany the manuscript; the proofs do not depend on them. OpenAI ChatGPT and Anthropic Claude assisted with
+literature search, proof exploration, verification code, and the organization and language of the manuscript. The author is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{BCO} K.~Bringmann, W.~Craig and K.~Ono, Ramanujan's partition generating functions modulo $\ell$, \emph{Ramanujan J.} \textbf{68} (2025), art.~85.
+\bibitem{GOSS} K.~Gomez, K.~Ono, H.~Saad and A.~Singh, Pentagonal number recurrence relations for $p(n)$, \emph{Adv. Math.} \textbf{474} (2025), 110308.
+\bibitem{PartI} Anonymous, How many Eisenstein denominators does a partition progression need? (Part~I), preprint (2026).
+\bibitem{PartIII} Anonymous, Eisenstein factors in Hecke images of Rankin--Cohen brackets (Part~III), preprint (2026).
+\bibitem{Serre} J.-P.~Serre, Formes modulaires et fonctions z\^eta $p$-adiques, LNM \textbf{350}, Springer, 1973, 191--268.
+\bibitem{Sturm} J.~Sturm, On the congruence of modular forms, LNM \textbf{1240}, Springer, 1987, 275--280.
+\bibitem{Wang} W.~Wang, Explicit constructions for Ramanujan-type congruences, arXiv:2606.19008v2 (2026).
+\end{thebibliography}
+
+\end{document}
